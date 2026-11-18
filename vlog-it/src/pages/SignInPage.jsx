@@ -4,6 +4,8 @@ import { login } from "../auth/authservice";
 import "../pagescss/SignInPage.css";
 import logo from "../assets/vlogitlogo.png";
 import logoText from "../assets/vlogText.png";
+import { Link } from "react-router-dom"; 
+
 
 export default function SignInPage(){
     const [email, setEmail] = useState("");
@@ -47,7 +49,7 @@ export default function SignInPage(){
                 <div className="header-buttons">
                     <button onClick={() => navigate("/search")}>Search</button>
                     <button onClick={() => navigate("/signin")}>Login</button>
-                    <button onClick={() => navigate("/register")}>Register</button> 
+                    <button onClick={() => navigate("/signup")}>Register</button> 
                 </div>
             </header>
             <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
@@ -79,12 +81,12 @@ export default function SignInPage(){
                         <button type="submit">Log In</button>
                         <div>
                             <h3>
-                                <a href="/reset-password">Forgot password</a>
+                                <Link to="/forgot-password">Forgot password?</Link>
                             </h3>
                         </div>
                         <div>
                             <h4>
-                                <>No account? Press here to <a href="/register">sign up</a>.</>
+                               <>No account? Press here to <Link to="/signup">sign up</Link>.</>
                             </h4>
                         </div>
                         {error && <p style={{ color: "red" }}>{error}</p>}

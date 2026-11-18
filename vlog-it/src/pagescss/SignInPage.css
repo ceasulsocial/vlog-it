@@ -176,7 +176,8 @@ h4 a{
     font-size: 24px;
     border: none;
     outline: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: transition 0.3s ease, color 0.3s ease;
+    transition: border-radius 0.1s ease, color 0.3s ease;
 }
 
 .page-layout header .header-buttons button:hover{
