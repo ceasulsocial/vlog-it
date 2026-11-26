@@ -33,7 +33,7 @@ export default function SignInPage(){
 
         if(user){
             setLogged(true);
-            setTimeout(() => navigate("/dashboard"), 1000);
+            setTimeout(() => navigate("/profile"), 1000);
         }else{
             setError("Invalid email or password");
             setLogged(false);
@@ -70,7 +70,9 @@ export default function SignInPage(){
                             />
                         </div>
 
-                        <p>{logged ? "You are logged in! Redirecting..." : ""}</p>
+                        <p>
+                            {logged ? "You are logged in! Redirecting..." : ""}
+                        </p>
                         
                         <button type="submit">Log In</button>
                         

@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+
+.main-page-layout .main-container {
+    grid-area: main;
+    margin-top: 0;
+    background-color: #2B4ED6;
+    color: white;
+    width: 1000px;
+    height:  2000px;
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    caret-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    padding-right: 32px;
+}
+
+.tung-centerer h1{
+    padding-top: 60px;
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 0;
+    color: white;
+    text-align: center;
+}
+
+.main-page-layout .top-container {
+    grid-area: top;
+    margin-top: 0;
+    background-color: #08446e;
+    color: white;
+    width: 600px;
+    height:  2000px;
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    caret-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    
+}
+
+.main-page-layout .main-container .profile-info h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 0;
+    
+}
+
+.main-page-layout .box-profile-button {
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+    gap: 10px;  
+
+    text-align: center;
+    background-color: #4b4b4b;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    cursor: pointer;
+
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+
+    width: auto; 
+    height: auto;
+    margin: 0; 
+    white-space: nowrap; 
+    
+    transition: background-color 0.2s ease;
+}
+
+.main-page-layout .box-main-button:hover {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.main-page-layout .profile-container h4 {
+    font-size: 16px;
+    margin: 0;
+    color: white;
+}
+
+.main-page-layout .main-container .profile-top {
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;         
+    gap: 24px;           
+    padding: 24px 0;             
+    width: 100%;
+    border-bottom: 1px solid #ffffff;
+    margin-bottom: 32px;
+    
+}
+
+.main-page-layout .profile-main .profile-button {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0; 
+    border: 4px solid #D9D9D9;
+    background-color: #D9D9D9;
+    border-radius: 50%;
+    margin-left: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.main-page-layout .main-container .profile-button:hover {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    border: 4px solid #ffffff;
+}
+
+.main-page-layout .main-container .profile-button img {
+    width: 48px; 
+    height: 48px;
+}
+
+.main-page-layout .main-container .profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.main-page-layout .main-container .profile-stats {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.main-page-layout .main-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 32px;
+    box-sizing: border-box;
+    margin-bottom: 32px;
+}
+
+.main-page-layout .main-buttons h2 {
+    margin: 0;
+    font-size: 28px;
+    color: white;
+    text-align: center;
+}
+
+.main-page-layout .tung-centerer {
+    display: grid;
+    grid-template-columns: 1000px 600px;
+    grid-template-areas:
+        "search search"
+        "main top";
+    justify-content: center;
+    justify-items: center;
+    align-items: start;
+    gap: 50px;
+    min-height: 100vh;      
+    padding-top: 60px; 
+    padding-bottom: 40px;
+}
+
+.main-page-layout .search-button {
+    margin-top: 150px;
+    margin-bottom: 50px;
+    grid-area: search;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: min(100%, 520px);
+    height: 56px;
+    padding: 0 20px;
+    background-color: #d9d9d9;
+    border: 2px solid #08446e;
+    border-radius: 28px;
+    color: black;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.main-page-layout .search-button:focus-within {
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(43, 78, 214, 0.2);
+}
+
+.main-page-layout .search-button input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #202124;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+}
+
+.main-page-layout .search-button input::placeholder {
+    color: #6b7280;
+    opacity: 1;
+}
+
+@media (max-width: 1300px) {
+    .main-page-layout .tung-centerer {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "search"
+            "main"
+            "top";
+        justify-items: stretch;
+        box-sizing: border-box;
+        padding: 96px 16px 24px;
+    }
+
+    .main-page-layout .search-button {
+        justify-self: center;
+    }
+
+    .main-page-layout .main-container {
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        margin-top: 0;
+        padding-bottom: 24px;
+    }
+
+    .main-page-layout .top-container {
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-page-layout .main-container .profile-top {
+        box-sizing: border-box;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .main-page-layout .main-container .profile-button {
+        width: clamp(80px, 18vw, 140px);
+        height: clamp(80px, 18vw, 140px);
+        margin-left: 0;
+    }
+
+    .main-page-layout .main-container .profile-info {
+        min-width: 0;
+    }
+
+    .main-page-layout .main-container .profile-info h1 {
+        font-size: clamp(24px, 6vw, 48px);
+    }
+
+    .main-page-layout .main-container .profile-stats {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .main-page-layout .main-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    .main-page-layout .main-buttons h2 {
+        flex-basis: 100%;
+        order: -1;
+        font-size: clamp(20px, 5vw, 28px);
+    }
+
+    .main-page-layout .main-buttons .box-main-button {
+        box-sizing: border-box;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+        white-space: nowrap;
+    }
+
+    .main-page-layout .main-buttons .btn-icon {
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+    }
+
+    .main-page-layout .box-main-button {
+        padding: 8px 12px;
+        font-size: clamp(14px, 2.4vw, 20px);
+    }
+}

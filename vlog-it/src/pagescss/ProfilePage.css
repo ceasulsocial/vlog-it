@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
 
-.profile-container {
+.profile-page-layout .profile-container {
     margin-top: 150px;
     background-color: #2B4ED6;
     color: white;
@@ -13,14 +13,14 @@
 
 }
 
-.profile-container .profile-info h1 {
+.profile-page-layout .profile-container .profile-info h1 {
     font-size: 48px;
     line-height: 1.1;
     margin: 0;
     
 }
 
-.box-profile-button {
+.profile-page-layout .box-profile-button {
     display: flex;
     align-items: center;    
     justify-content: center;
@@ -49,32 +49,19 @@
 
 
 
-.box-profile-button:hover {
+.profile-page-layout .box-profile-button:hover {
     background-color: #ffffff;
     color: rgb(0, 0, 0);
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
 }
 
-.profile-container .profile-subscribers h4 {
-    font-size: 20px;
-    margin: 0;
-    color: white;
-}
-
-.profile-container h4 {
+.profile-page-layout .profile-container h4 {
     font-size: 16px;
     margin: 0;
     color: white;
 }
 
-.profile-container h3 {
-    text-align: center;
-    font-size: 16px;
-    margin-top: 32px;
-    color: white;
-}
-
-.profile-container .profile-top {
+.profile-page-layout .profile-container .profile-top {
     display: flex;
     justify-content: flex-start; 
     align-items: center;         
@@ -86,7 +73,7 @@
     
 }
 
-.profile-container .profile-button {
+.profile-page-layout .profile-container .profile-button {
     position: relative;
     width: 140px;
     height: 140px;
@@ -103,31 +90,31 @@
     transition: all 0.3s ease;
 }
 
-.profile-container .profile-button:hover {
+.profile-page-layout .profile-container .profile-button:hover {
     background-color: #ffffff;
     color: rgb(0, 0, 0);
     border: 4px solid #ffffff;
 }
 
-.profile-container .profile-button img {
+.profile-page-layout .profile-container .profile-button img {
     width: 48px; 
     height: 48px;
 }
 
-.profile-container .profile-info {
+.profile-page-layout .profile-container .profile-info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
 }
 
-.profile-container .profile-stats {
+.profile-page-layout .profile-container .profile-stats {
     display: flex;
     align-items: center;
     gap: 16px;
 }
 
-.profile-buttons {
+.profile-page-layout .profile-buttons {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -137,32 +124,14 @@
     margin-bottom: 32px;
 }
 
-.profile-buttons h2 {
+.profile-page-layout .profile-buttons h2 {
     margin: 0;
     font-size: 28px;
     color: white;
     text-align: center;
 }
 
-.profile-container .edit-profile-btn {
-    background-color: #4b4b4b;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.profile-container .edit-profile-btn:hover {
-    background-color: #333333;
-    color: white;
-}
-
-.main-page-layout .tung-centerer {
+.profile-page-layout .tung-centerer {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -171,79 +140,77 @@
     padding-bottom: 40px;
 }
 
-.main-page-layout {
-    isolation: isolate;
-}
+@media (max-width: 1300px) {
+    .profile-page-layout .tung-centerer {
+        align-items: flex-start;
+        box-sizing: border-box;
+        padding: 96px 16px 24px;
+    }
 
-.main-page-layout::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-image: url('../assets/background-global.png');
-    background-size: auto;
-    background-position: center;
-    background-repeat: no-repeat;
-    pointer-events: none;
-}
+    .profile-page-layout .profile-container {
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        margin-top: 0;
+        padding-bottom: 24px;
+    }
 
-.profile-container input {
-    width: 80%;
-    height: 40px;
-    padding: 10px;
-    background-color: #2B4ED6;
-    border: none;
-    border-bottom: 1px solid white;
-    font-size: 16px;
-    margin-left: 10%;
-    margin-bottom: 24px;
-    color: white;
-    font-family: 'Montserrat', sans-serif;
-    letter-spacing: 1px;
-}
+    .profile-page-layout .profile-container .profile-top {
+        box-sizing: border-box;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px;
+    }
 
-.profile-container input::placeholder {
-    color: white;
-}
+    .profile-page-layout .profile-container .profile-button {
+        width: clamp(80px, 18vw, 140px);
+        height: clamp(80px, 18vw, 140px);
+        margin-left: 0;
+    }
 
-input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 50px #2B4ED6 inset !important;
-  -webkit-text-fill-color: white !important;
-}
+    .profile-page-layout .profile-container .profile-info {
+        min-width: 0;
+    }
 
-.profile-container input:focus {
-  outline: none;
-} 
+    .profile-page-layout .profile-container .profile-info h1 {
+        font-size: clamp(24px, 6vw, 48px);
+    }
 
-.profile-container input:focus::placeholder {
-  color: transparent; 
-}
+    .profile-page-layout .profile-container .profile-stats {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
 
-a {
-    color: white;
-    text-decoration: underline;
-}
+    .profile-page-layout .profile-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 16px;
+    }
 
-h4 a {
-    color: #2563EB;
-} 
+    .profile-page-layout .profile-buttons h2 {
+        flex-basis: 100%;
+        order: -1;
+        font-size: clamp(20px, 5vw, 28px);
+    }
 
-.error-box {
-    background-color: rgb(209, 18, 18);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    width: 575px;
-    height: 20px;
-    padding: 12px;
-    border-radius: 24px;
-    font-family: 'Montserrat', sans-serif;
-    caret-color: white;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
+    .profile-page-layout .profile-buttons .box-profile-button {
+        box-sizing: border-box;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+        white-space: nowrap;
+    }
 
-.input_wrapper .mail-icon {
-    height: 24px; 
-    width: auto;
+    .profile-page-layout .profile-buttons .btn-icon {
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+    }
+
+    .profile-page-layout .box-profile-button {
+        padding: 8px 12px;
+        font-size: clamp(14px, 2.4vw, 20px);
+    }
 }

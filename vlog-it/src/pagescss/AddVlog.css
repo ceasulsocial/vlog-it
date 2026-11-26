@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+.add-vlog-page-layout .profile-container {
+    margin-top: -20px;
+    background-color: #2B4ED6;
+    color: white;
+    width: 1000px;
+    height:  600px;
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    caret-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    position: relative; 
+    padding-top: 1px;
+
+}
+
+.add-vlog-page-layout .profile-container .upload-button {
+    display: flex;
+    justify-content: center;
+    width: max-content;
+    align-items: center;
+    background-color: #4469ff;
+    color: white;
+    border: 1px solid #ffffff;
+    gap: 12px;
+    padding: 8px 16px;
+    font-size: 20px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+
+    position: absolute;
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-165%, -50%);
+}
+.add-vlog-page-layout .profile-container .upload-button:hover {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    border: 1px solid #ffffff;
+    cursor: pointer;
+}
+
+.add-vlog-page-layout .profile-container .upload-button:hover img {
+    filter: invert(1);
+}
+
+.add-vlog-page-layout .upload-container {
+    margin-top: 30px;
+    background-color: #4469ff;
+    color: white;
+    width: 500px;
+    height: 540px;
+    margin-left: 20px;
+    border-radius: 24px;
+    font-family: 'Montserrat', sans-serif;
+    caret-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.add-vlog-page-layout .box-profile-button {
+    display: flex;
+    align-items: center;    
+    justify-content: center;
+    gap: 10px;  
+
+    text-align: center;
+    background-color: #322e33;
+    color: white;
+    border: none;
+    padding: 16px 100px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    cursor: pointer;
+
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+
+    width: auto; 
+    height: auto;
+    margin: 0; 
+    white-space: nowrap; 
+    
+    transition: background-color 0.2s ease;
+}
+
+.add-vlog-page-layout .button-container-post .box-profile-button {
+    box-sizing: border-box;
+    width: 400px;
+}
+
+.add-vlog-page-layout .box-profile-button:hover {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.add-vlog-page-layout .tung-centerer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;      
+    padding-top: 60px; 
+    padding-bottom: 40px;
+}
+
+.add-vlog-page-layout .profile-container input {
+    width: 80%;
+    height: 40px;
+    padding: 10px;
+
+    background-color: #2B4ED6;
+    border: none;
+    border-bottom: 1px solid white;
+    font-size: 20px;
+    margin-left: 10%;
+    margin-bottom: 24px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+}
+
+.add-vlog-page-layout .close-page {
+    position: absolute;
+    top: 16px; 
+    right: 16px; 
+}
+
+.add-vlog-page-layout .close-page .close-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.add-vlog-page-layout .close-page img.close-icon {
+    width: 30px; 
+    height: 30px; 
+}
+
+.add-vlog-page-layout .profile-container .input-wrapper {
+    margin-top: 0;
+}
+
+.add-vlog-page-layout .profile-container .inputs-container  {
+    margin-top: -50%;
+    margin-right: 5%;
+}
+
+.add-vlog-page-layout .profile-container .input-wrapper input {
+    margin-left: 60%;
+    width: 35%;
+    font-size: 24px;
+}
+
+
+.add-vlog-page-layout .profile-container input::placeholder {
+    color: white;
+}
+
+.add-vlog-page-layout input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 50px #2B4ED6 inset !important;
+  -webkit-text-fill-color: white !important;
+}
+
+.add-vlog-page-layout .profile-container input:focus {
+  outline: none;
+} 
+
+.add-vlog-page-layout .profile-container input:focus::placeholder {
+  color: transparent; 
+}
+
+.add-vlog-page-layout .button-container-post {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 5%;
+    margin-right: 40px;
+}
+
+@media (max-width: 1040px) {
+    .add-vlog-page-layout .tung-centerer {
+        align-items: flex-start;
+        box-sizing: border-box;
+        padding: 96px 16px 24px;
+    }
+
+    .add-vlog-page-layout .profile-container {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 700px;
+        height: auto;
+        margin-top: 0;
+        padding: 48px 16px 24px;
+    }
+
+    .add-vlog-page-layout .close-page {
+        top: 12px;
+        right: 12px;
+    }
+
+    .add-vlog-page-layout .upload-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 500px;
+        height: clamp(220px, 45vh, 360px);
+        margin: 0 auto;
+    }
+
+    .add-vlog-page-layout .profile-container .upload-button {
+        position: static;
+        max-width: 100%;
+        box-sizing: border-box;
+        transform: none;
+    }
+
+    .add-vlog-page-layout .profile-container .inputs-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .add-vlog-page-layout .profile-container .input-wrapper input {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0 0 16px;
+        font-size: clamp(16px, 4vw, 20px);
+    }
+
+    .add-vlog-page-layout .button-container-post {
+        width: 100%;
+        justify-content: flex-end;
+        margin: 0;
+    }
+
+    .add-vlog-page-layout .button-container-post .box-profile-button {
+        width: 100%;
+        max-width: 400px;
+        padding: 12px 16px;
+        font-size: clamp(18px, 4vw, 24px);
+    }
+}

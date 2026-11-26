@@ -10,7 +10,7 @@ export default function MainPage(){
 
 
     return (
-         <div className="page-layout main-page-layout">
+         <div className="page-layout profile-page-layout">
             <Navbar />
             <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
                 <div className="profile-container">
@@ -31,7 +31,7 @@ export default function MainPage(){
                     </div>
 
                     <div className="profile-buttons">
-                        <button className="box-profile-button" onClick={() => navigate("/dashboard")}>Create Post</button>
+                        <button className="box-profile-button" onClick={() => navigate("/addvlog")}>Create Post</button>
                         <h2>My Vlogs</h2>
                         <button className="box-profile-button" onClick={() => navigate("/dashboard")}>
                             <img src={filter_icon} alt="Filter" className="btn-icon" />
