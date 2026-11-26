@@ -1,78 +1,97 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login } from "../auth/authservice";
 import "../pagescss/SignUpPage.css";
-import logo from "../assets/vlogitlogo.png";
-import logoText from "../assets/vlogText.png";
+import Navbar from "../components/Navbar";
+import mail_icon from "../assets/mailicon.png"; 
+import lock_icon from "../assets/lockicon.png";
+import phone_icon from "../assets/phoneicon.png";
+import person_icon from "../assets/personicon.png";
 
 export default function SignUpPage(){
     const [email, setEmail] = useState("");
+    const [confirm_password, setConfirm_password] = useState("");
+    const [name, setName] = useState("");
+    const [telephone, setTelephone] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [logged, setLogged] = useState(false);
+
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         
+        if(!name){
+            setError("Please write your name.");
+            return;
+        }
+
+        if(!telephone){
+            setError("Please write your phone number.");
+            return;
+        }
+
+        let phoneLen = telephone.length;
+        let i;
+
+        for(i = 0; i < phoneLen; ++i){
+            if(telephone[i] <= '0' || telephone[i] >= '9'){
+                setError("Phone number is invalid");
+                return;
+            }
+        }
+
         if(!email){
-            setError("email bro");
+            setError("Please write your email.");
             return;
         }
 
         if(!password){
-            setError("password bro");
+            setError("Please write your password.");
+            return;
+        }
+
+        if(password !== confirm_password){
+            setError("Passwords do not match.");
             return;
         }
 
         setError("");
 
-        const user = await login(email, password);
-
-        if(user){
-            setLogged(true);
-            setTimeout(() => navigate("/dashboard"), 1000);
-        }else{
-            setError("Invalid email or password");
-            setLogged(false);
-        }
+        setLogged(true);
+        setTimeout(() => navigate("/dashboard"), 1000);
+        
     }
     return (
-         <div className="page-layout">
-            <header>
-                <div className="logo-container">
-                    <img src={logoText} alt="Logo Text" className="logo-text" />
-                    <img src={logo} alt="Logo" className="logo" />
-                </div>
-                <div className="header-buttons">
-                    <button onClick={() => navigate("/search")}>Search</button>
-                    <button onClick={() => navigate("/signin")}>Login</button>
-                    <button onClick={() => navigate("/signup")}>Register</button> 
-                </div>
-            </header>
-            <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
+         <div className="page-layout sign-up-page-layout">
+            <Navbar />
+            <div className = "tung-centerer"> 
                 <div className="sign-up-form">
                     <form onSubmit={handleSubmit}> 
-                        <h2>
-                            <h1>Pregatit sa devii influencer IT?</h1>                
-                        </h2>
-                        <div>
+                        <h1>Pregatit sa devii influencer IT?</h1>                
+                        
+                        <div className="input_wrapper">
+                            <img src={person_icon} alt="Name" className="mail-icon" />
                             <input
-                                type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                type="text"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
                                 placeholder="Full name"
                             />
                         </div>
-                        <div>
+                        
+                        <div className="input_wrapper">
+                            <img src={phone_icon} alt="Phone" className="mail-icon" />
                             <input
-                                type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                type="tel"
+                                value={telephone}
+                                onChange={(e) => setTelephone(e.target.value)}
                                 placeholder="Telephone"
                             />
                         </div>
-                        <div>
+                        
+                        <div className="input_wrapper">
+                            <img src={mail_icon} alt="Email" className="mail-icon" />
                             <input
                                 type="email"
                                 value={email}
@@ -80,7 +99,9 @@ export default function SignUpPage(){
                                 placeholder="E-mail"
                             />
                         </div>
-                        <div>
+                        
+                        <div className="input_wrapper">
+                            <img src={lock_icon} alt="Password" />
                             <input
                                 type="password"
                                 value={password}
@@ -88,18 +109,25 @@ export default function SignUpPage(){
                                 placeholder="Password"
                             />
                         </div>
-                        <div>
+                        
+                        <div className="input_wrapper">
+                            <img src={lock_icon} alt="Confirm Password" />
                             <input
                                 type="password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
+                                value={confirm_password}
+                                onChange={(e) => setConfirm_password(e.target.value)}
                                 placeholder="Confirm password"
                             />
                         </div>
+                        
                         <p>{logged ? "You are logged in! Redirecting..." : ""}</p>
                         <button type="submit">Sign Up</button>
                         
-                        {error && <p style={{ color: "red" }}>{error}</p>}
+                    {error && (
+                    <div className="error-box-signup">
+                        <p style={{ color: "white" }}>{error}</p>
+                    </div>
+                    )}
                     </form>
                 </div>
             </div>

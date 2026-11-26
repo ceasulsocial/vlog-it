@@ -1,0 +1,61 @@
+.page-layout header {
+    background-color: #2B4ED6;
+    color: white;
+    z-index: 100;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 80px;
+    font-family: 'Montserrat', sans-serif;
+    border-radius: 0 0 36px 36px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+ .page-layout header .logo-container {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+} 
+
+.page-layout header .header-buttons{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    bottom: 50%;
+}
+
+ .page-layout header .header-buttons button{
+    background-color: transparent; 
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    border: none; 
+    cursor: pointer;
+    padding: 8px 16px; 
+    border-radius: 8px;
+    transition: all 0.3s ease; 
+}
+
+.page-layout header .header-buttons button:hover{
+    background-color: white;
+    color: black;
+}
+.page-layout header .header-buttons button.active{
+    border: 1px solid white;
+    border-radius: 1px;      /* Rounded corners for the outline */
+}
+
+.logo-container button {
+    color: transparent;
+    background-color: transparent;
+    outline: none;
+    border: none;
+    cursor: pointer;
+}

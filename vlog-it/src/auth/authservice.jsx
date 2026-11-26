@@ -5,3 +5,10 @@ export async function login(email, password) {
         return { id: 1, email };  
     } 
 }
+
+export async function email_check(email){
+    if(email === "yeah@yeah"){
+        return {id: 1, email};
+    }
+    return null;
+}

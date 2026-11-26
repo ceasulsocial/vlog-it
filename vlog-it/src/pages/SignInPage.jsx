@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { login } from "../auth/authservice";
+import { useNavigate, Link } from "react-router-dom";
 import "../pagescss/SignInPage.css";
-import logo from "../assets/vlogitlogo.png";
-import logoText from "../assets/vlogText.png";
-import { Link } from "react-router-dom"; 
-
+import Navbar from "../components/Navbar";
+import lockicon from "../assets/lockicon.png";
+import mailicon from "../assets/mailicon.png";
 
 export default function SignInPage(){
     const [email, setEmail] = useState("");
@@ -14,16 +13,17 @@ export default function SignInPage(){
     const [logged, setLogged] = useState(false);
     const navigate = useNavigate();
 
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         
         if(!email){
-            setError("email bro");
+            setError("Please type your E-mail.");
             return;
         }
 
         if(!password){
-            setError("password bro");
+            setError("Please type your password.");
             return;
         }
 
@@ -40,27 +40,14 @@ export default function SignInPage(){
         }
     }
     return (
-         <div className="page-layout">
-            <header>
-                <div className="logo-container">
-                    <img src={logoText} alt="Logo Text" className="logo-text" />
-                    <img src={logo} alt="Logo" className="logo" />
-                </div>
-                <div className="header-buttons">
-                    <button onClick={() => navigate("/search")}>Search</button>
-                    <button onClick={() => navigate("/signin")}>Login</button>
-                    <button onClick={() => navigate("/signup")}>Register</button> 
-                </div>
-            </header>
+         <div className="page-layout sign-in-page-layout">
+            <Navbar />
             <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
                 <div className="sign-in-form">
                     <form onSubmit={handleSubmit}> 
-                        <h2>
-                            <h1>Bine ai revenit</h1>
-                            <h1>influencer IT!</h1>                
-                        </h2>
-                        <div>
-                            <label></label>
+                        <h1>Bine ai revenit <br /> Influencer IT!</h1> 
+                        <div className="input_wrapper">
+                            <img src={mailicon} alt="Mail" className="mail-icon" />
                             <input
                                 type="email"
                                 value={email}
@@ -68,8 +55,13 @@ export default function SignInPage(){
                                 placeholder="E-mail"
                             />
                         </div>
-                        <div>
-                            <label></label>
+  
+                        <div className="input_wrapper">
+                            <img 
+                                src={lockicon} 
+                                alt="Lock" 
+                                style={{ width: '28px', height: '32px' }}
+                            />
                             <input
                                 type="password"
                                 value={password}
@@ -77,19 +69,28 @@ export default function SignInPage(){
                                 placeholder="Password"
                             />
                         </div>
+
                         <p>{logged ? "You are logged in! Redirecting..." : ""}</p>
+                        
                         <button type="submit">Log In</button>
+                        
                         <div>
                             <h3>
                                 <Link to="/forgot-password">Forgot password?</Link>
                             </h3>
                         </div>
+                        
                         <div>
                             <h4>
                                <>No account? Press here to <Link to="/signup">sign up</Link>.</>
                             </h4>
                         </div>
-                        {error && <p style={{ color: "red" }}>{error}</p>}
+
+                    {error && (
+                    <div className="error-box">
+                        <p style={{ color: "white" }}>{error}</p>
+                    </div>
+                    )}
                     </form>
                 </div>
             </div>

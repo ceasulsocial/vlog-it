@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
 
-
 .sign-in-form{
     background-color: #2B4ED6;
     color: white;
@@ -9,52 +8,57 @@
     padding: 32px;
     border-radius: 24px;
     font-family: 'Montserrat', sans-serif;
-    caret-color: white; /* for the little blinking line when typing */
-    box-shadow: 0 4px 12px rgba(0.3, 0.3, 0.3, 0.3);
+    caret-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
 }
 
 .sign-in-form h1{
+    padding-top: 40px;
     text-align: center;
     font-size: 32px;
-    margin-bottom: 32px;
-    line-height: 0.2;
+    line-height: 1.1;
+    margin: 0;
+    margin-bottom: 60px;
 }
-/* reduces the gap between the the 2 h1s that serve as the title */
 
-.sign-in-form h2{
-    margin-bottom: 82px;
-} /* adds more space between text boxes and title */
-
-.tung-centerer{ /* ts guy does it all bro */
+.sign-in-page-layout .tung-centerer{
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;      
-
-
     padding-top: 60px; 
     background-image: url('../assets/background-global.png');
-    background-size: cover;
-    background-position: center;
+    background-size: auto;
+    background-position: center top;
     background-repeat: no-repeat;
+}
+
+.input_wrapper {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    margin-left: 10%;
+    margin-bottom: 40px;
+    border-bottom: 1px solid white;
+    padding-bottom: 8px;
+    gap: 16px;
+}
+
+.input_wrapper img {
+    width: 32px;
+    height: 32px;
 }
 
 .sign-in-form input{
     width: 100%;
     height: 40px;
-    padding: 10px;
-    background-color: #2B4ED6;
+    padding: 0;
+    background-color: transparent;
     border: none;
-    border-bottom: 1px solid white;
-    font-size: 16px;
-    width: 80%;
-    margin-left: 10%;
-    margin-bottom: 24px;
-
+    font-size: 18px;
     color: white;
     font-family: 'Montserrat', sans-serif;
-    letter-spacing: 1px;
-    
 }
 
 .sign-in-form input::placeholder{
@@ -69,14 +73,10 @@ input:-webkit-autofill {
 .sign-in-form input:focus {
   outline: none;
 } 
-/* removes the outline on text when the input box is selected */
-
-/* these 2 above tell chrome to fuck off and stop imprinting its own styles into my shit*/
 
 .sign-in-form input:focus::placeholder {
   color: transparent; 
 }
-/* removes the placeholder text when selecting a text box */
 
 .sign-in-form button{
     display: flex;
@@ -86,10 +86,10 @@ input:-webkit-autofill {
     height: 70px;
     font-size: 32px;
     margin-left: 20%;
+    margin-top: 20px;
     border-radius: 16px;
     font-family: 'Montserrat', sans-serif;
     font-weight: bold;
-
     background-color: #322e33;
     color: rgb(255, 255, 255);
     border: none;
@@ -105,83 +105,41 @@ input:-webkit-autofill {
 .sign-in-form h3{
     text-align: center;
     font-size: 16px;
-    margin-top: 32px;
+    margin-top: 24px;
     color: white;
 }
 
 .sign-in-form h4{
     text-align: center;
     font-size: 16px;
-    margin-top: 32px;
+    margin-top: 24px;
     color: white;
 }
 
 a{
     color: white;
-    text-decoration: none;
     text-decoration: underline;
-} /* makes the link text white and underlined */
+} 
 
 h4 a{
     color: #2563EB;
-} /* makes the link text blue and underlined for h4 SPECIFICALLY*/
+} 
 
-.page-layout header {
-    background-color: #2B4ED6;
-    color: white;
-    z-index: 100;
-    position: fixed;
-    top: 0px;
-    left: 0px;
-    width: 100%;
-    height: 80px;
-    
-    text-align: center;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 24px;
-    border-radius: 0 0 36px 36px;
-    box-shadow: 0 4px 12px rgba(0.3, 0.3, 0.3, 0.3);
-
-
-}
-
-.page-layout header .logo-container {
+.sign-in-form .error-box {
+    background-color: rgb(209, 18, 18);
     display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: left;
-    text-align: center;
-    padding-left: 30px;
-    padding-top: 10px;
-}
-
-.page-layout header .header-buttons{
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 15px;
-
-    position: absolute;
-    right: 30px;
-    top: 50%;
-    bottom: 50%;
-}
-
-.page-layout header .header-buttons button{
-    
-    right: 20px;
-    top: 20px;
-    background-color: #2B4ED6;
     color: white;
+    width: 95%;
+    height: 20%; 
+    margin: 20px auto 0 auto; 
+    border-radius: 12px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 24px;
-    border: none;
-    outline: none;
-    transition: transition 0.3s ease, color 0.3s ease;
-    transition: border-radius 0.1s ease, color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.page-layout header .header-buttons button:hover{
-    background-color: white;
-    color: black;
-    border-radius: 16px;
+.sign-in-form .error-box p {
+    margin: 0;
 }
+

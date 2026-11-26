@@ -1,63 +1,45 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { login } from "../auth/authservice";
+import { email_check  } from "../auth/authservice";
+import { Link } from "react-router-dom";
 import "../pagescss/ForgotPassword.css";
-import logo from "../assets/vlogitlogo.png";
-import logoText from "../assets/vlogText.png";
+import Navbar from "../components/Navbar";
+import mailicon from "../assets/mailicon.png";
 
 export default function ForgotPassword(){
     const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-    const [logged, setLogged] = useState(false);
-    const navigate = useNavigate();
+    const [sent, setSent] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         
         if(!email){
-            setError("email bro");
+            setError("Please type your email.");
+            setSent(false);
             return;
         }
-
-        if(!password){
-            setError("password bro");
-            return;
-        }
-
         setError("");
 
-        const user = await login(email, password);
+        const checked = await email_check(email);
 
-        if(user){
-            setLogged(true);
-            setTimeout(() => navigate("/dashboard"), 1000);
-        }else{
-            setError("Invalid email or password");
-            setLogged(false);
+        if(!checked){
+            setSent(false);
+            setError("Email not found.");
+            return;
         }
+
+        setSent(true);
+        setError("");
     }
     return (
-         <div className="page-layout">
-            <header>
-                <div className="logo-container">
-                    <img src={logoText} alt="Logo Text" className="logo-text" />
-                    <img src={logo} alt="Logo" className="logo" />
-                </div>
-                <div className="header-buttons">
-                    <button onClick={() => navigate("/search")}>Search</button>
-                    <button onClick={() => navigate("/signin")}>Login</button>
-                    <button onClick={() => navigate("/signup")}>Register</button> 
-                </div>
-            </header>
-            <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
+         <div className="page-layout forgot-password-page-layout">
+           <Navbar />
+            <div className = "tung-centerer"> 
                 <div className="forgot-password-form">
                     <form onSubmit={handleSubmit}> 
-                        <h2>
-                            <h1>Forgot password</h1>                
-                        </h2>
-                        
-                        <div>
+                        <h1>Forgot password</h1>                
+                        <div className="input_wrapper">
+                            <img src={mailicon} alt="Mail" className="mail-icon-pass" />
                             <input
                                 type="email"
                                 value={email}
@@ -66,7 +48,17 @@ export default function ForgotPassword(){
                             />
                         </div>
                         <button type="submit">Send</button>
-                        {error && <p style={{ color: "red" }}>{error}</p>}
+                        <div>
+                            <h4>
+                               <>Remembered it? <Link to="/signin">Sign in</Link>.</>
+                            </h4>
+                        </div>
+                        {error && (
+                        <div className="error-box-pass">
+                            <p style={{ color: "white" }}>{error}</p>
+                        </div>
+                        )}
+                        {sent && <p style={{ color: "white", textAlign: "center", marginTop: "16px" }}>Verification code sent!</p>}
                     </form>
                 </div>
             </div>
