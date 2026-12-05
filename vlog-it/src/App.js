@@ -1,14 +1,23 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
-import ProfilePage from "./pages/ProfilePage"
+import ProfilePage from "./pages/ProfilePage";
 import ForgotPassword from "./pages/ForgotPassword";
 import AddVlog from "./pages/AddVlog";
 import VlogPage from "./pages/VlogPage";
 
-import { Navigate } from "react-router-dom";
 const scrollablePaths = ["/profile", "/main"];
+
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem("token");
+  
+  if (!token) {
+    return <Navigate to="/signin" replace />;
+  }
+  
+  return children;
+};
 
 export default function App() {
   const { pathname } = useLocation();
@@ -34,10 +43,26 @@ export default function App() {
       <Route path="/signin" element={<SignInPage/>} />
       <Route path="/signup" element={<SignUpPage/>} />
       <Route path="/forgot-password" element={<ForgotPassword/>} />
-      <Route path="/profile" element={<ProfilePage/>} />
-      <Route path="/addvlog" element={<AddVlog/>} />
-      <Route path="/main" element={<VlogPage/>} />
+      
+      <Route path="/profile" element={
+        <ProtectedRoute>
+          <ProfilePage/>
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/addvlog" element={
+        <ProtectedRoute>
+          <AddVlog/>
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/main" element={
+        <ProtectedRoute>
+          <VlogPage/>
+        </ProtectedRoute>
+      } />
+      
       <Route path="*" element={<Navigate to="/signin" replace />} />
     </Routes>
   );
-} 
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { register } from "../auth/authservice";
 import "../pagescss/SignUpPage.css";
 import Navbar from "../components/Navbar";
 import mail_icon from "../assets/mailicon.png"; 
@@ -58,9 +59,13 @@ export default function SignUpPage(){
 
         setError("");
 
-        setLogged(true);
-        setTimeout(() => navigate("/dashboard"), 1000);
-        
+        try {
+            await register(name, email, telephone, password);
+            setLogged(true);
+            setTimeout(() => navigate("/dashboard"), 1000);
+        } catch (err) {
+            setError(err.message || "Registration failed");
+        }
     }
     return (
          <div className="page-layout sign-up-page-layout">

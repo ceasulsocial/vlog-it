@@ -13,30 +13,37 @@ export default function SignInPage(){
     const [logged, setLogged] = useState(false);
     const navigate = useNavigate();
 
-
     const handleSubmit = async (e) => {
         e.preventDefault();
-        
-        if(!email){
-            setError("Please type your E-mail.");
-            return;
-        }
+        console.log("locked in bruh"); 
 
-        if(!password){
-            setError("Please type your password.");
+        if(!email || !password){
+            setError("Please fill in all fields.");
             return;
         }
 
         setError("");
 
-        const user = await login(email, password);
+        try {
+            console.log("Sending fetch request...");
+const response = await fetch("http://127.0.0.1:5000/api/auth/login", {                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
 
-        if(user){
-            setLogged(true);
-            setTimeout(() => navigate("/profile"), 1000);
-        }else{
-            setError("Invalid email or password");
-            setLogged(false);
+            const data = await response.json();
+            console.log("Backend Response:", data);
+
+            if (response.ok) {
+                localStorage.setItem('token', data.token);
+                setLogged(true);
+                setTimeout(() => navigate("/profile"), 1000);
+            } else {
+                setError(data.message || "Invalid credentials");
+            }
+        } catch (err) {
+            console.log("CRASH LOG:", err);
+            setError("Cannot connect to server.");
         }
     }
     return (

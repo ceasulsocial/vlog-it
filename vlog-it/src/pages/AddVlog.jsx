@@ -26,7 +26,6 @@ export default function MainPage(){
                                 accept="video/*" 
                                 style={{ display: "none" }} 
                                 onChange={(e) => {
-                                    // Handle the file here
                                     const file = e.target.files[0];
                                     console.log(file);
                                 }} 

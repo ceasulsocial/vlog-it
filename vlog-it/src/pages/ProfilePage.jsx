@@ -1,13 +1,57 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../pagescss/ProfilePage.css";
 import Navbar from "../components/Navbar";
 import camera_icon from "../assets/camera_icon.png";
 import filter_icon from "../assets/filter_icon.png";
 
-export default function MainPage(){
+export default function ProfilePage(){
     const navigate = useNavigate();
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState("");
 
+    useEffect(() => {
+        const fetchUserData = async () => {
+            const token = localStorage.getItem("token");
+            
+            if (!token) {
+                navigate("/signin");
+                return;
+            }
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/api/users/profile", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    setUser(data);
+                } else {
+                    localStorage.removeItem("token");
+                    navigate("/signin");
+                }
+            } catch (err) {
+                setError("Failed to connect to server.");
+            }
+        };
+
+        fetchUserData();
+    }, [navigate]);
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/signin");
+    };
+
+    if (!user && !error) {
+        return <p style={{ textAlign: "center", marginTop: "100px", color: "white" }}>Loading profile...</p>;
+    }
 
     return (
          <div className="page-layout profile-page-layout">
@@ -20,11 +64,11 @@ export default function MainPage(){
                         </button>
                         
                         <div className="profile-info">
-                            <h1>username</h1>
+                            <h1>{user ? user.username : "username"}</h1>
                             <div className="profile-stats">
                                 <h4>Subscribers: 1000</h4>
-                                <button className="box-profile-button" onClick={() => navigate("/dashboard")}>
-                                    Edit Profile
+                                <button className="box-profile-button" onClick={handleLogout}>
+                                    Log Out
                                 </button>
                             </div>
                         </div>
@@ -38,11 +82,12 @@ export default function MainPage(){
                             Filters
                         </button>
                     </div>
-                    {/* {error && (
+                    
+                    {error && (
                     <div className="error-box">
                         <p style={{ color: "white" }}>{error}</p>
                     </div>
-                    )} */}
+                    )}
                 </div>
             </div>
          </div>
