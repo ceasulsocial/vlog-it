@@ -214,3 +214,18 @@
         font-size: clamp(14px, 2.4vw, 20px);
     }
 }
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 0 32px;
+    margin-top: 20px;
+}
+
+.video-card {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}

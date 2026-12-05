@@ -26,7 +26,7 @@ export default function SignInPage(){
 
         try {
             console.log("Sending fetch request...");
-const response = await fetch("http://127.0.0.1:5000/api/auth/login", {                method: 'POST',
+            const response = await fetch("http://127.0.0.1:5000/api/auth/login", {                method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
             });
@@ -36,8 +36,12 @@ const response = await fetch("http://127.0.0.1:5000/api/auth/login", {          
 
             if (response.ok) {
                 localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
                 setLogged(true);
-                setTimeout(() => navigate("/profile"), 1000);
+                setTimeout(() => {
+                    navigate("/profile");
+                    window.location.reload(); // <--- This forces the Navbar to update instantly
+                }, 1000);
             } else {
                 setError(data.message || "Invalid credentials");
             }

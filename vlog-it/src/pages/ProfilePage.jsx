@@ -8,6 +8,7 @@ import filter_icon from "../assets/filter_icon.png";
 export default function ProfilePage(){
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
+    const [videos, setVideos] = useState([]); // Added state for videos
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -20,11 +21,10 @@ export default function ProfilePage(){
             }
 
             try {
+                // Fetch User
                 const response = await fetch("http://127.0.0.1:5000/api/users/profile", {
                     method: "GET",
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
+                    headers: { "Authorization": `Bearer ${token}` }
                 });
 
                 const data = await response.json();
@@ -35,6 +35,16 @@ export default function ProfilePage(){
                     localStorage.removeItem("token");
                     navigate("/signin");
                 }
+
+                // Fetch Videos
+                const videoRes = await fetch("http://127.0.0.1:5000/api/videos/my-videos", {
+                    headers: { "Authorization": `Bearer ${token}` }
+                });
+                
+                if (videoRes.ok) {
+                    setVideos(await videoRes.json());
+                }
+
             } catch (err) {
                 setError("Failed to connect to server.");
             }
@@ -81,6 +91,25 @@ export default function ProfilePage(){
                             <img src={filter_icon} alt="Filter" className="btn-icon" />
                             Filters
                         </button>
+                    </div>
+
+                    {/* NEW: Video Grid */}
+                    <div className="video-grid">
+                        {videos.length === 0 ? (
+                            <p style={{ color: "white", marginLeft: "32px" }}>No vlogs uploaded yet.</p>
+                        ) : (
+                            videos.map((video) => (
+                                <div key={video._id} className="video-card">
+                                    <video 
+                                        src={video.videoUrl} 
+                                        controls 
+                                        style={{ width: "100%", borderRadius: "12px" }}
+                                    />
+                                    <h3 style={{ margin: "10px 0 5px 0", color: "white" }}>{video.title}</h3>
+                                    <p style={{ margin: 0, fontSize: "14px", color: "#ccc" }}>{video.description}</p>
+                                </div>
+                            ))
+                        )}
                     </div>
                     
                     {error && (

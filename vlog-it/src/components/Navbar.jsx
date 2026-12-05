@@ -1,15 +1,20 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import logo from "../assets/vlogitlogo.png";
 import logoText from "../assets/vlogText.png";
-import "./Navbar.css"; // We will create this next
+import "./Navbar.css";
 
 export default function Navbar() {
     const navigate = useNavigate();
     const location = useLocation();
-    const isAuthPage = ["/signin", "/signup", "/forgot-password"].includes(location.pathname);
-    const isAccountButtonActive = isAuthPage
-        ? location.pathname === "/signin" || location.pathname === "/forgot-password"
-        : location.pathname === "/profile";
+    
+    const isLoggedIn = !!localStorage.getItem("token");     
+    const isAccountButtonActive = location.pathname === "/profile" || location.pathname === "/signin";
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/signin");
+    };
 
     return (
         <header>
@@ -27,17 +32,31 @@ export default function Navbar() {
                     Search
                 </button>
                 
-                <button 
-                    className={isAccountButtonActive ? "active" : ""}
-                    onClick={() => navigate(isAuthPage ? "/signin" : "/profile")}>
-                    {isAuthPage ? "Login" : "Profile"}
-                </button>
-                
-                <button 
-                    className={location.pathname === "/signup" ? "active" : ""} 
-                    onClick={() => navigate("/signup")}>
-                    Register
-                </button> 
+                {isLoggedIn ? (
+                    <>
+                        <button 
+                            className={isAccountButtonActive ? "active" : ""}
+                            onClick={() => navigate("/profile")}>
+                            Profile
+                        </button>
+                        <button onClick={handleLogout}>
+                            Log Out
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <button 
+                            className={isAccountButtonActive ? "active" : ""}
+                            onClick={() => navigate("/signin")}>
+                            Login
+                        </button>
+                        <button 
+                            className={location.pathname === "/signup" ? "active" : ""} 
+                            onClick={() => navigate("/signup")}>
+                            Register
+                        </button>
+                    </>
+                )}
             </div>
         </header>
     );
