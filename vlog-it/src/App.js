@@ -6,6 +6,7 @@ import ProfilePage from "./pages/ProfilePage";
 import ForgotPassword from "./pages/ForgotPassword";
 import AddVlog from "./pages/AddVlog";
 import VlogPage from "./pages/VlogPage";
+import VideoPage from "./pages/VideoPage"; // <--- ADD THIS IMPORT
 
 const scrollablePaths = ["/profile", "/main"];
 
@@ -43,22 +44,25 @@ export default function App() {
       <Route path="/signin" element={<SignInPage/>} />
       <Route path="/signup" element={<SignUpPage/>} />
       <Route path="/forgot-password" element={<ForgotPassword/>} />
-      
       <Route path="/profile" element={
         <ProtectedRoute>
           <ProfilePage/>
         </ProtectedRoute>
       } />
-      
       <Route path="/addvlog" element={
         <ProtectedRoute>
           <AddVlog/>
         </ProtectedRoute>
       } />
-      
       <Route path="/main" element={
         <ProtectedRoute>
           <VlogPage/>
+        </ProtectedRoute>
+      } />
+      
+      <Route path="/video/:id" element={
+        <ProtectedRoute>
+          <VideoPage/>
         </ProtectedRoute>
       } />
       

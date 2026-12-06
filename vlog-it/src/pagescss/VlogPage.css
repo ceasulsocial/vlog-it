@@ -7,12 +7,16 @@
     background-color: #2B4ED6;
     color: white;
     width: 1000px;
-    height:  2000px;
+    
+    min-height:  700px;
+    height: auto; 
+    
     border-radius: 24px;
     font-family: 'Montserrat', sans-serif;
     caret-color: white;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     padding-right: 32px;
+    padding-bottom: 32px; 
 }
 
 .tung-centerer h1{
@@ -30,7 +34,8 @@
     background-color: #08446e;
     color: white;
     width: 600px;
-    height:  2000px;
+    min-height:  700px;
+    height: auto;
     border-radius: 24px;
     font-family: 'Montserrat', sans-serif;
     caret-color: white;
@@ -296,4 +301,25 @@
         padding: 8px 12px;
         font-size: clamp(14px, 2.4vw, 20px);
     }
+}
+
+.main-page-layout .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 0 32px;
+    margin-top: 20px;
+}
+
+.like-btn {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    outline: none;
 }

@@ -6,6 +6,7 @@ import camera_icon from "../assets/camera_icon.png";
 import filter_icon from "../assets/filter_icon.png";
 import { supabase } from "../supabaseClient";
 import xbutton from "../assets/xbutton.png";
+import VideoCard from "../components/VideoCard";
 
 export default function ProfilePage(){
     const navigate = useNavigate();
@@ -53,6 +54,35 @@ export default function ProfilePage(){
 
         fetchUserData();
     }, [navigate]);
+
+    const handleLike = async (videoId) => {
+        const token = localStorage.getItem("token");
+        try {
+            const response = await fetch(`http://127.0.0.1:5000/api/videos/like/${videoId}`, {
+                method: "PUT",
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+            const data = await response.json();
+            if (response.ok) {
+                setVideos(videos.map(v => v._id === videoId ? { ...v, likes: data.likes } : v));
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const handleView = async (videoId) => {
+        try {
+            const response = await fetch(`http://127.0.0.1:5000/api/videos/view/${videoId}`, { method: "PUT" });
+            const data = await response.json();
+            
+            if (response.ok) {
+                setVideos(videos.map(v => v._id === videoId ? { ...v, views: data.views } : v));
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
     const handleDeleteVideo = async (videoId, videoUrl) => {
         if (!window.confirm("Are you sure you want to delete this vlog?")) return;
@@ -104,9 +134,9 @@ export default function ProfilePage(){
                         <div className="profile-info">
                             <h1>{user ? user.username : "username"}</h1>
                             <div className="profile-stats">
-                                <h4>Subscribers: 1000</h4>
-                                <button className="box-profile-button" onClick={handleLogout}>
-                                    Log Out
+                                <h4>Subscribers: 0</h4>
+                                <button className="box-profile-button">
+                                    Edit Profile
                                 </button>
                             </div>
                         </div>
@@ -126,34 +156,13 @@ export default function ProfilePage(){
                             <p style={{ color: "white", marginLeft: "32px" }}>No vlogs uploaded yet.</p>
                         ) : (
                             videos.map((video) => (
-                                <div key={video._id} className="video-card">
-                                    
-                                    <div className="video-thumbnail">
-                                        <video 
-                                            src={video.videoUrl} 
-                                            controls 
-                                            preload="metadata"
-                                        />
-                                    </div>
-                                    
-                                    <div className="video-info">
-                                        
-                                        <div className="video-title-row">
-                                            <h3>{video.title}</h3>
-                                            
-                                            <div className="menu-container">
-                                                <button 
-                                                    className="three-dots-btn" 
-                                                    onClick={() => setSelectedVideo(video)}
-                                                >
-                                                    ⋮
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <p className="video-desc">{video.description}</p>
-                                    </div>
-                                    
-                                </div>
+                                <VideoCard 
+                                    key={video._id} 
+                                    video={video} 
+                                    onLike={handleLike}
+                                    onView={handleView}
+                                    showStats={false}
+                                />
                             ))
                         )}
                     </div>
@@ -203,7 +212,7 @@ export default function ProfilePage(){
                                     <label>Tags:</label>
                                     <input 
                                         type="text" 
-                                        defaultValue="NONE" 
+                                        defaultValue={selectedVideo.tags || "No tags"} 
                                         readOnly 
                                     />
                                 </div>

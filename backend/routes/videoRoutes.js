@@ -2,11 +2,10 @@ const express = require('express');
 const router = express.Router();
 const Video = require('../models/Video');
 const authMiddleware = require('../middleware/authMiddleware');
-const mongoose = require('mongoose');
 
 router.post('/save', authMiddleware, async (req, res) => {
     try {
-        const { title, description, videoUrl } = req.body;
+        const { title, description, videoUrl, tags } = req.body;
 
         if (!videoUrl) {
             return res.status(400).json({ message: "No video URL provided" });
@@ -15,13 +14,13 @@ router.post('/save', authMiddleware, async (req, res) => {
         const newVideo = new Video({
             title,
             description,
+            tags,
             videoUrl,
             user: req.user.id 
         });
 
         await newVideo.save();
         res.status(201).json({ message: "Video saved successfully!", video: newVideo });
-
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Server error during save" });
@@ -39,7 +38,6 @@ router.get('/my-videos', authMiddleware, async (req, res) => {
 });
 
 router.delete('/:id', authMiddleware, async (req, res) => {
-    console.log("DELETE ROUTE HIT! ID:", req.params.id);
     try {
         const video = await Video.findById(req.params.id);
 
@@ -56,6 +54,64 @@ router.delete('/:id', authMiddleware, async (req, res) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Server error during deletion" });
+    }
+});
+
+router.get('/all', async (req, res) => {
+    try {
+        const videos = await Video.find()
+            .populate('user', 'username') 
+            .sort({ createdAt: -1 });
+        res.json(videos);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Server error fetching feed" });
+    }
+});
+
+router.put('/like/:id', authMiddleware, async (req, res) => {
+    try {
+        const video = await Video.findById(req.params.id);
+        if (!video) return res.status(404).json({ message: "Video not found" });
+
+        const index = video.likes.indexOf(req.user.id);
+
+        if (index === -1) {
+            video.likes.push(req.user.id); 
+        } else {
+            video.likes.splice(index, 1); 
+        }
+
+        await video.save();
+        res.json({ likes: video.likes });
+    } catch (err) {
+        res.status(500).json({ message: "Server error" });
+    }
+});
+
+router.put('/view/:id', async (req, res) => {
+    try {
+        const video = await Video.findByIdAndUpdate(
+            req.params.id, 
+            { $inc: { views: 1 } },
+            { new: true } 
+        );
+        if (!video) return res.status(404).json({ message: "Video not found" });
+        
+        res.json({ views: video.views });
+    } catch (err) {
+        res.status(500).json({ message: "Server error" });
+    }
+});
+
+router.get('/:id', async (req, res) => {
+    try {
+        const video = await Video.findById(req.params.id).populate('user', 'username');
+        if (!video) return res.status(404).json({ message: "Video not found" });
+        res.json(video);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Server error" });
     }
 });
 

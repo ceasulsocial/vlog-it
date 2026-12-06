@@ -12,6 +12,9 @@ export default function AddVlog(){
     const [videoFile, setVideoFile] = useState(null);
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [tags, setTags] = useState("");
+
+
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -27,7 +30,7 @@ export default function AddVlog(){
         try {
             const fileName = `${Date.now()}_${videoFile.name}`;
             
-            const { data: uploadData, error: uploadError } = await supabase.storage
+            const { error: uploadError } = await supabase.storage
                 .from('vlogs')
                 .upload(fileName, videoFile);
 
@@ -47,7 +50,8 @@ export default function AddVlog(){
                 body: JSON.stringify({ 
                     title: title || "Untitled Vlog", 
                     description: description || "No description", 
-                    videoUrl: publicUrl 
+                    videoUrl: publicUrl,
+                    tags: tags
                 })
             });
 
@@ -56,11 +60,10 @@ export default function AddVlog(){
             if (response.ok) {
                 navigate("/profile");
             } else {
-                setError(data.message || "Failed to save video to database");
+                setError(data.message);
             }
         } catch (err) {
             console.error(err);
-            setError(err.message || "Failed to upload video");
         } finally {
             setLoading(false);
         }
@@ -69,27 +72,45 @@ export default function AddVlog(){
     return (
          <div className="page-layout add-vlog-page-layout">
             <Navbar />
-            <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
+            <div className = "tung-centerer">
                 <div className="profile-container">
                     <div className="close-page">
                         <button className="close-button" onClick={() => navigate("/profile")}>
                             <img src={xbutton} alt="Close" className="close-icon" />
                         </button>
                     </div>
+                    
                     <div className="upload-container"> 
-                        <label className="upload-button">
-                            <input 
-                                type="file" 
-                                accept="video/*" 
-                                style={{ display: "none" }} 
-                                onChange={(e) => {
-                                    setVideoFile(e.target.files[0]);
-                                }} 
-                            />
-                            <img src={clip} alt="Upload" className="upload-icon" />
-                            {videoFile ? videoFile.name : "Upload video"}
-                        </label>
+                        {videoFile ? (
+                            <div className="video-preview-wrapper">
+                                <video 
+                                    src={URL.createObjectURL(videoFile)} 
+                                    controls 
+                                    className="video-preview"
+                                />
+                                <button 
+                                    className="change-video-btn" 
+                                    onClick={() => setVideoFile(null)}
+                                >
+                                    Change Video
+                                </button>
+                            </div>
+                        ) : (
+                            <label className="upload-button">
+                                <input 
+                                    type="file" 
+                                    accept="video/*" 
+                                    style={{ display: "none" }} 
+                                    onChange={(e) => {
+                                        setVideoFile(e.target.files[0]);
+                                    }} 
+                                />
+                                <img src={clip} alt="Upload" className="upload-icon" />
+                                Upload video
+                            </label>
+                        )}
                     </div>
+
                     <div className="inputs-container">
                         <div className="input-wrapper">
                             <input
@@ -111,6 +132,8 @@ export default function AddVlog(){
                             <input
                                 type="text"
                                 placeholder="Tags:"  
+                                value={tags}
+                                onChange={(e) => setTags(e.target.value)}
                             />
                         </div>
                     </div>
