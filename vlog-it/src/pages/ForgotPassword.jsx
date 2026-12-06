@@ -1,64 +1,46 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import "../pagescss/SignInPage.css";
+import { email_check  } from "../auth/authservice";
+import { Link } from "react-router-dom";
+import "../pagescss/ForgotPassword.css";
 import Navbar from "../components/Navbar";
-import lockicon from "../assets/lockicon.png";
 import mailicon from "../assets/mailicon.png";
 
-export default function SignInPage(){
+export default function ForgotPassword(){
     const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-    const [logged, setLogged] = useState(false);
-    const navigate = useNavigate();
+    const [sent, setSent] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("locked in bruh"); 
-
-        if(!email || !password){
-            setError("Please fill in all fields.");
+        
+        if(!email){
+            setError("Please type your email.");
+            setSent(false);
             return;
         }
-
         setError("");
 
         try {
-            console.log("Sending fetch request...");
-            
-            // Changed to 127.0.0.1 to fix localhost CORS hanging issues
-            const response = await fetch("http://127.0.0.1:5000/api/auth/login", {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            });
+            const checked = await email_check(email);
 
-            const data = await response.json();
-            console.log("Backend Response:", data);
-
-            if (response.ok) {
-                localStorage.setItem('token', data.token);
-                localStorage.setItem('user', JSON.stringify(data.user));
-                setLogged(true);
-                setTimeout(() => navigate("/profile"), 1000);
-            } else {
-                setError(data.message || "Invalid credentials");
+            if(checked){
+                setSent(true);
+                setError("");
             }
         } catch (err) {
-            console.log("CRASH LOG:", err);
-            setError("Cannot connect to server. Is the backend running?");
+            setSent(false);
+            setError(err.message || "Email not found.");
         }
     }
-
     return (
-         <div className="page-layout sign-in-page-layout">
-            <Navbar />
-            <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
-                <div className="sign-in-form">
+         <div className="page-layout forgot-password-page-layout">
+           <Navbar />
+            <div className = "tung-centerer"> 
+                <div className="forgot-password-form">
                     <form onSubmit={handleSubmit}> 
-                        <h1>Bine ai revenit <br /> Influencer IT!</h1> 
+                        <h1>Forgot password</h1>                
                         <div className="input_wrapper">
-                            <img src={mailicon} alt="Mail" className="mail-icon" />
+                            <img src={mailicon} alt="Mail" className="mail-icon-pass" />
                             <input
                                 type="email"
                                 value={email}
@@ -66,44 +48,18 @@ export default function SignInPage(){
                                 placeholder="E-mail"
                             />
                         </div>
-  
-                        <div className="input_wrapper">
-                            <img 
-                                src={lockicon} 
-                                alt="Lock" 
-                                style={{ width: '28px', height: '32px' }}
-                            />
-                            <input
-                                type="password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Password"
-                            />
-                        </div>
-
-                        <p>
-                            {logged ? "You are logged in! Redirecting..." : ""}
-                        </p>
-                        
-                        <button type="submit">Log In</button>
-                        
-                        <div>
-                            <h3>
-                                <Link to="/forgot-password">Forgot password?</Link>
-                            </h3>
-                        </div>
-                        
+                        <button type="submit">Send</button>
                         <div>
                             <h4>
-                               <>No account? Press here to <Link to="/signup">sign up</Link>.</>
+                               <>Remembered it? <Link to="/signin">Sign in</Link>.</>
                             </h4>
                         </div>
-
-                    {error && (
-                    <div className="error-box">
-                        <p style={{ color: "white" }}>{error}</p>
-                    </div>
-                    )}
+                        {error && (
+                        <div className="error-box-pass">
+                            <p style={{ color: "white" }}>{error}</p>
+                        </div>
+                        )}
+                        {sent && <p style={{ color: "white", textAlign: "center", marginTop: "16px" }}>Verification code sent!</p>}
                     </form>
                 </div>
             </div>

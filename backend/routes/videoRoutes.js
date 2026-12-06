@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Video = require('../models/Video');
 const authMiddleware = require('../middleware/authMiddleware');
+const mongoose = require('mongoose');
 
 router.post('/save', authMiddleware, async (req, res) => {
     try {
@@ -34,6 +35,27 @@ router.get('/my-videos', authMiddleware, async (req, res) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Server error fetching videos" });
+    }
+});
+
+router.delete('/:id', authMiddleware, async (req, res) => {
+    console.log("DELETE ROUTE HIT! ID:", req.params.id);
+    try {
+        const video = await Video.findById(req.params.id);
+
+        if (!video) {
+            return res.status(404).json({ message: "Video not found" });
+        }
+
+        if (video.user.toString() !== req.user.id) {
+            return res.status(401).json({ message: "Not authorized to delete this video" });
+        }
+
+        await video.deleteOne();
+        res.json({ message: "Video removed from database" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Server error during deletion" });
     }
 });
 

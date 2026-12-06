@@ -4,12 +4,15 @@ import "../pagescss/ProfilePage.css";
 import Navbar from "../components/Navbar";
 import camera_icon from "../assets/camera_icon.png";
 import filter_icon from "../assets/filter_icon.png";
+import { supabase } from "../supabaseClient";
+import xbutton from "../assets/xbutton.png";
 
 export default function ProfilePage(){
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
-    const [videos, setVideos] = useState([]); // Added state for videos
+    const [videos, setVideos] = useState([]); 
     const [error, setError] = useState("");
+    const [selectedVideo, setSelectedVideo] = useState(null);
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -21,7 +24,6 @@ export default function ProfilePage(){
             }
 
             try {
-                // Fetch User
                 const response = await fetch("http://127.0.0.1:5000/api/users/profile", {
                     method: "GET",
                     headers: { "Authorization": `Bearer ${token}` }
@@ -36,7 +38,6 @@ export default function ProfilePage(){
                     navigate("/signin");
                 }
 
-                // Fetch Videos
                 const videoRes = await fetch("http://127.0.0.1:5000/api/videos/my-videos", {
                     headers: { "Authorization": `Bearer ${token}` }
                 });
@@ -53,6 +54,33 @@ export default function ProfilePage(){
         fetchUserData();
     }, [navigate]);
 
+    const handleDeleteVideo = async (videoId, videoUrl) => {
+        if (!window.confirm("Are you sure you want to delete this vlog?")) return;
+
+        try {
+            const token = localStorage.getItem("token");
+            const fileName = videoUrl.split('/').pop();
+
+            await supabase.storage.from('vlogs').remove([fileName]);
+
+            const response = await fetch(`http://127.0.0.1:5000/api/videos/${videoId}`, {
+                method: "DELETE",
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+
+            if (response.ok) {
+                setVideos(videos.filter(v => v._id !== videoId));
+                setSelectedVideo(null);
+            } else {
+                alert("Failed to delete video from database");
+            }
+
+        } catch (err) {
+            console.error(err);
+            alert("Something went wrong.");
+        }
+    };
+
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -66,7 +94,7 @@ export default function ProfilePage(){
     return (
          <div className="page-layout profile-page-layout">
             <Navbar />
-            <div className = "tung-centerer"> {/* tung centerer is a class that is a tung centerer that centers the tung in the centerer */}
+            <div className = "tung-centerer">
                 <div className="profile-container">
                    <div className="profile-top">
                         <button className="profile-button" onClick={() => navigate("/dashboard")}>
@@ -93,20 +121,38 @@ export default function ProfilePage(){
                         </button>
                     </div>
 
-                    {/* NEW: Video Grid */}
                     <div className="video-grid">
                         {videos.length === 0 ? (
                             <p style={{ color: "white", marginLeft: "32px" }}>No vlogs uploaded yet.</p>
                         ) : (
                             videos.map((video) => (
                                 <div key={video._id} className="video-card">
-                                    <video 
-                                        src={video.videoUrl} 
-                                        controls 
-                                        style={{ width: "100%", borderRadius: "12px" }}
-                                    />
-                                    <h3 style={{ margin: "10px 0 5px 0", color: "white" }}>{video.title}</h3>
-                                    <p style={{ margin: 0, fontSize: "14px", color: "#ccc" }}>{video.description}</p>
+                                    
+                                    <div className="video-thumbnail">
+                                        <video 
+                                            src={video.videoUrl} 
+                                            controls 
+                                            preload="metadata"
+                                        />
+                                    </div>
+                                    
+                                    <div className="video-info">
+                                        
+                                        <div className="video-title-row">
+                                            <h3>{video.title}</h3>
+                                            
+                                            <div className="menu-container">
+                                                <button 
+                                                    className="three-dots-btn" 
+                                                    onClick={() => setSelectedVideo(video)}
+                                                >
+                                                    ⋮
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <p className="video-desc">{video.description}</p>
+                                    </div>
+                                    
                                 </div>
                             ))
                         )}
@@ -119,6 +165,64 @@ export default function ProfilePage(){
                     )}
                 </div>
             </div>
+
+            {selectedVideo && (
+                <div className="edit-vlog-overlay" onClick={() => setSelectedVideo(null)}>
+                    
+                    <div className="edit-vlog-modal" onClick={(e) => e.stopPropagation()}>
+
+                        <button className="edit-vlog-close" onClick={() => setSelectedVideo(null)}>
+                            <img src={xbutton} alt="Close" />
+                        </button>
+
+                        <div className="edit-vlog-top-row">
+                            
+                            <div className="edit-vlog-video"> 
+                                <video src={selectedVideo.videoUrl} controls />
+                            </div>
+
+                            <div className="edit-vlog-fields">
+                                <div className="edit-vlog-field">
+                                    <label>Video name:</label>
+                                    <input 
+                                        type="text" 
+                                        defaultValue={selectedVideo.title} 
+                                        readOnly 
+                                    />
+                                </div>
+
+                                <div className="edit-vlog-field">
+                                    <label>Description:</label>
+                                    <input 
+                                        type="text" 
+                                        defaultValue={selectedVideo.description} 
+                                        readOnly 
+                                    />
+                                </div>
+                                <div className="edit-vlog-field">
+                                    <label>Tags:</label>
+                                    <input 
+                                        type="text" 
+                                        defaultValue="NONE" 
+                                        readOnly 
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="edit-vlog-bottom-row">
+                            <button 
+                                className="edit-vlog-delete-btn" 
+                                onClick={() => handleDeleteVideo(selectedVideo._id, selectedVideo.videoUrl)}
+                            >
+                                Delete video
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            )}
          </div>
     );
 }

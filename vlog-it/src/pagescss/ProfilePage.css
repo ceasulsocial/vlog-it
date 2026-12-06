@@ -5,7 +5,8 @@
     background-color: #2B4ED6;
     color: white;
     width: 1300px;
-    height:  700px;
+    min-height:  700px;
+    height: auto;
     border-radius: 24px;
     font-family: 'Montserrat', sans-serif;
     caret-color: white;
@@ -46,8 +47,6 @@
     
     transition: background-color 0.2s ease;
 }
-
-
 
 .profile-page-layout .box-profile-button:hover {
     background-color: #ffffff;
@@ -224,8 +223,241 @@
 }
 
 .video-card {
-    background-color: rgba(0, 0, 0, 0.2);
-    padding: 16px;
+    background-color: rgb(43, 78, 214);
     border-radius: 16px;
+    border: 1px solid rgb(43, 78, 214);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.video-thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    position: relative;
+    border-radius: 16px; 
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); 
+    overflow: hidden;
+}
+
+.video-thumbnail video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.video-info {
+    padding:6px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.video-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.video-title-row h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+    word-break: break-word;
+    padding-right: 10px;
+}
+
+.video-desc {
+    margin: 0;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.menu-container {
+    position: relative;
+}
+
+.three-dots-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.three-dots-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #2a2a2a;
     border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.dropdown-menu button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: background-color 0.2s;
+}
+
+.dropdown-menu button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu button.delete-option {
+    color: #ff4747;
+}
+
+.dropdown-menu button.delete-option:hover {
+    background-color: rgba(255, 71, 71, 0.1);
+}
+
+.edit-vlog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; 
+}
+
+.edit-vlog-modal {
+    background-color: #2B4ED6;
+    width: 900px;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.edit-vlog-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.edit-vlog-close img {
+    width: 28px;
+    height: 28px;
+}
+
+.edit-vlog-top-row {
+    display: flex;
+    gap: 40px;
+    align-items: center; 
+    width: 100%;
+}
+
+.edit-vlog-video {
+    flex: 1;
+    aspect-ratio: 16 / 9; 
+    background-color: #4469ff;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.edit-vlog-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.edit-vlog-fields {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.edit-vlog-field {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid white;
+    padding-bottom: 8px;
+}
+
+.edit-vlog-field label {
+    color: white;
+    font-size: 22px;
+    font-family: 'Montserrat', sans-serif;
+    white-space: nowrap;
+}
+
+.edit-vlog-field input {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    margin-left: 16px;
+
+    pointer-events: none; 
+    user-select: none;    
+    cursor: default;      
+    
+    box-shadow: none;
+}
+
+.edit-vlog-bottom-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.edit-vlog-delete-btn {
+    background-color: #322e33;
+    color: white;
+    border: none;
+    padding: 16px 64px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.edit-vlog-delete-btn:hover {
+    background-color: #ff4747;
 }

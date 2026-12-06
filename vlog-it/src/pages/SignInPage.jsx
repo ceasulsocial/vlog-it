@@ -40,7 +40,7 @@ export default function SignInPage(){
                 setLogged(true);
                 setTimeout(() => {
                     navigate("/profile");
-                    window.location.reload(); // <--- This forces the Navbar to update instantly
+                    window.location.reload(); 
                 }, 1000);
             } else {
                 setError(data.message || "Invalid credentials");
