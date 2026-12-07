@@ -49,7 +49,7 @@
 }
 .page-layout header .header-buttons button.active{
     border: 1px solid white;
-    border-radius: 1px;      /* Rounded corners for the outline */
+    border-radius: 1px;      
 }
 
 .logo-container button {

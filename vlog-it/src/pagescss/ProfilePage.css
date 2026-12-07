@@ -100,6 +100,13 @@
     height: 48px;
 }
 
+.profile-page-layout .profile-container .profile-button .uploaded-pfp {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 .profile-page-layout .profile-container .profile-info {
     display: flex;
     flex-direction: column;

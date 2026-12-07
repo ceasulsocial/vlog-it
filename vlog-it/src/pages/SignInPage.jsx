@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { login } from "../auth/authservice";
 import { useNavigate, Link } from "react-router-dom";
 import "../pagescss/SignInPage.css";
 import Navbar from "../components/Navbar";

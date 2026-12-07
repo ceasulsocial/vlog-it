@@ -28,7 +28,7 @@ export default function Navbar() {
             <div className="header-buttons">
                 <button 
                     className={location.pathname === "/search" ? "active" : ""} 
-                    onClick={() => navigate("/search")}>
+                    onClick={() => navigate("/main")}>
                     Search
                 </button>
                 

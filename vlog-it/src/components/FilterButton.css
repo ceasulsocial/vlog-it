@@ -1,0 +1,72 @@
+.filter-button-trigger {
+    padding: 8px 18px;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-button-trigger hover {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    border: 1px solid #ffffff;
+    cursor: pointer;
+}
+
+.filter-button-modal {
+    width: 500px;
+    gap: 20px;
+}
+
+.filter-button-title {
+    color: white;
+    text-align: center;
+    margin-top: 0;
+}
+
+.filter-button-desc {
+    color: #ccc;
+    text-align: center;
+    font-size: 14px;
+}
+
+.filter-button-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.filter-button-input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+}
+
+.filter-button-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.filter-button-clear {
+    flex: 1;
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filter-button-clear:hover {
+    background-color: white;
+    color: black;
+}
+
+.filter-button-apply {
+    flex: 2;
+    width: 100%;
+}

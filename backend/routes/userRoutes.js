@@ -14,4 +14,21 @@ router.get('/profile', authMiddleware, async (req, res) => {
     }
 });
 
+router.put('/profile-picture', authMiddleware, async (req, res) => {
+    try {
+        const { profilePicture } = req.body;
+        if (!profilePicture) return res.status(400).json({ message: "No image provided" });
+
+        const user = await User.findByIdAndUpdate(
+            req.user.id,
+            { profilePicture },
+            { returnDocument: 'after' }
+        ).select('-password');
+
+        res.json(user);
+    } catch (err) {
+        res.status(500).json({ message: "Server error" });
+    }
+});
+
 module.exports = router;

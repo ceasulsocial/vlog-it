@@ -19,6 +19,12 @@
     padding-bottom: 32px; 
 }
 
+.main-page-layout .filter-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px 32px 0;
+}
+
 .tung-centerer h1{
     padding-top: 60px;
     font-size: 48px;

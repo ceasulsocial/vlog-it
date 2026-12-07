@@ -1,24 +1,37 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./VideoCard.css";
 
-export default function VideoCard({ video, onLike, showStats = true }) {
+export default function VideoCard({ video, onLike, onView, showStats = true, isOwner = false, onDeleteClick }) {
     const navigate = useNavigate();
-    const [isLiked, setIsLiked] = useState(false); 
+    
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+    const initialLikedState = video.likes?.includes(currentUser?.id) || false;
+    
+    const [isLiked, setIsLiked] = useState(initialLikedState);
+    const hasViewed = useRef(false); 
 
     const handleLikeClick = (e) => {
-        e.stopPropagation(); 
+        e.stopPropagation();
+        if (!currentUser) return navigate("/signin");
         setIsLiked(!isLiked);
         onLike(video._id);
     };
 
+    const handlePlay = () => {
+        if (!hasViewed.current) {
+            hasViewed.current = true;
+            onView(video._id);
+        }
+    };
+
     return (
         <div className="video-card" onClick={() => navigate(`/video/${video._id}`)}>
-            
             <div className="video-thumbnail">
                 <video 
                     src={`${video.videoUrl}#t=0.1`} 
                     preload="metadata"
+                    onPlay={handlePlay}
                 />
             </div>
             
@@ -26,7 +39,20 @@ export default function VideoCard({ video, onLike, showStats = true }) {
                 <div className="video-title-row">
                     <h3>{video.title}</h3>
                     
-                    {showStats && (
+                    {/* ADDED: The three dots button for the owner */}
+                    {isOwner && (
+                        <button 
+                            className="three-dots-btn" 
+                            onClick={(e) => {
+                                e.stopPropagation(); // Prevents going to video page
+                                onDeleteClick(video); // Triggers the modal in ProfilePage
+                            }}
+                        >
+                            ⋮
+                        </button>
+                    )}
+                    
+                    {!isOwner && showStats && (
                         <button 
                             className="like-btn" 
                             onClick={handleLikeClick}
@@ -42,6 +68,11 @@ export default function VideoCard({ video, onLike, showStats = true }) {
                         <span>{video.tags ? `Tags: ${video.tags}` : "Tags: NONE"}</span>
                     )}
                 </div>
+                
+                {showStats && (
+                    <div className="video-stats-row">
+                    </div>
+                )}
             </div>
         </div>
     );

@@ -4,10 +4,13 @@ import "../pagescss/VlogPage.css";
 import Navbar from "../components/Navbar";
 import magnifyicon from "../assets/magnifyicon.png";
 import VideoCard from "../components/VideoCard"; 
+import FilterButton from "../components/FilterButton";
 
 export default function VlogPage(){
     const navigate = useNavigate();
     const [videos, setVideos] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
+    const [tagFilter, setTagFilter] = useState("");
 
     useEffect(() => {
         const fetchAllVideos = async () => {
@@ -53,31 +56,50 @@ export default function VlogPage(){
         } catch (err) { console.error(err); }
     };
 
-    // create a sorted copy of the videos
-    const mostLikedVideos = [...videos]
+    const filteredVideos = videos.filter(video => {
+        const textMatch = video.title?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                          video.description?.toLowerCase().includes(searchTerm.toLowerCase());
+        
+        let tagMatch = true;
+        if (tagFilter) {
+            const searchTags = tagFilter.toLowerCase().split(" ").filter(tag => tag.trim() !== "");
+            const videoTags = video.tags ? video.tags.toLowerCase().split(",").map(t => t.trim()) : [];
+            tagMatch = searchTags.some(st => videoTags.some(vt => vt.includes(st)));
+        }
+
+        return textMatch && tagMatch;
+    });
+
+    const mostLikedVideos = [...filteredVideos]
         .sort((a, b) => (b.likes?.length || 0) - (a.likes?.length || 0))
-        .slice(0, 3); // top 3
+        .slice(0, 3);
 
     return (
          <div className="page-layout main-page-layout">
             <Navbar />
             <div className = "tung-centerer"> 
+                
                 <div className="search-button">
                     <input
                         type="text"
-                        placeholder="Search"
+                        placeholder="Search titles or descriptions..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
                     />
-                    <img src={magnifyicon} alt="Filter" className="btn-icon" />
+                    <img src={magnifyicon} alt="Search" className="btn-icon" />
                 </div>
-                
+
                 <div className="main-container">
                     <h1>VLOGURI IT</h1>
+                    <div className="filter-wrapper">
+                        <FilterButton onApply={(val) => setTagFilter(val)} currentFilter={tagFilter} />
+                    </div>
                     
                     <div className="video-grid">
-                        {videos.length === 0 ? (
-                            <p style={{ color: "white" }}>No videos uploaded yet.</p>
+                        {filteredVideos.length === 0 ? (
+                            <p style={{ color: "white" }}>No videos found matching your search.</p>
                         ) : (
-                            videos.map((video) => (
+                            filteredVideos.map((video) => (
                                 <VideoCard 
                                     key={video._id} 
                                     video={video} 
@@ -91,7 +113,7 @@ export default function VlogPage(){
 
                 <div className="top-container">
                     <h1>MOST LIKED</h1>
-                    <div className="video-grid" style={{ padding: "0 20px" }}>
+                    <div className="video-grid top-liked-grid">
                         {mostLikedVideos.length === 0 ? (
                             <p style={{ color: "white" }}>No likes yet.</p>
                         ) : (

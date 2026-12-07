@@ -9,7 +9,7 @@ social media app, including but not limited to:
 
     - (Basically) full account system, complete with secure registration through JWT and bcrypt
     - Direct cloud video uploads to Supabase (a postgres database service)
-    - Video options such as tags and description for filtering (filtering to be implemented*)
+    - Video options such as tags and description for filtering
     - Main feed complete with video fetching across all users showing you the most liked posts 
     - A functional like/view system with real-time updates
 
@@ -17,13 +17,14 @@ social media app, including but not limited to:
 
 SETUP
 
-Prerequisites:
-    - Node installed (crazy)
-    - Express, Mongoose, JWT installed
-    - React, Router, Supabase SDK installed
-    - MongoDB Atlas account
-    - Supabase account
-    - 2 eyes (i guess 1 could work as well) and patience
+PREREQUISITES:
+
+    0.1 Node installed (crazy)
+    0.2 Express, Mongoose, JWT installed
+    0.3 React, Router, Supabase SDK installed
+    0.4 MongoDB Atlas account
+    0.5 Supabase account
+    0.6 2 eyes (i guess 1 could work as well) and patience
 
 INSTALL COMMANDS:
 

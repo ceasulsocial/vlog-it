@@ -3,10 +3,10 @@ import { useNavigate } from "react-router-dom";
 import "../pagescss/ProfilePage.css";
 import Navbar from "../components/Navbar";
 import camera_icon from "../assets/camera_icon.png";
-import filter_icon from "../assets/filter_icon.png";
 import { supabase } from "../supabaseClient";
 import xbutton from "../assets/xbutton.png";
 import VideoCard from "../components/VideoCard";
+import FilterButton from "../components/FilterButton";
 
 export default function ProfilePage(){
     const navigate = useNavigate();
@@ -14,6 +14,7 @@ export default function ProfilePage(){
     const [videos, setVideos] = useState([]); 
     const [error, setError] = useState("");
     const [selectedVideo, setSelectedVideo] = useState(null);
+    const [tagFilter, setTagFilter] = useState("");
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -48,12 +49,51 @@ export default function ProfilePage(){
                 }
 
             } catch (err) {
-                setError("Failed to connect to server.");
+                setError("Failed to connect to server");
             }
         };
 
         fetchUserData();
     }, [navigate]);
+
+    const handlePfpUpload = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        try {
+            const token = localStorage.getItem("token");
+            const fileName = `pfp_${Date.now()}_${file.name}`;
+
+            const { error: uploadError } = await supabase.storage
+                .from('vlogs')
+                .upload(fileName, file);
+
+            if (uploadError) throw uploadError;
+
+            const { data: { publicUrl } } = supabase.storage
+                .from('vlogs')
+                .getPublicUrl(fileName);
+
+            const response = await fetch("http://127.0.0.1:5000/api/users/profile-picture", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ profilePicture: publicUrl })
+            });
+
+            if (!response.ok) throw new Error("Failed to save profile picture");
+
+            setUser((currentUser) => ({
+                ...currentUser,
+                profilePicture: publicUrl
+            }));
+        } catch (err) {
+            console.error(err);
+            alert("Failed to upload profile picture.");
+        }
+    };
 
     const handleLike = async (videoId) => {
         const token = localStorage.getItem("token");
@@ -107,9 +147,17 @@ export default function ProfilePage(){
 
         } catch (err) {
             console.error(err);
-            alert("Something went wrong.");
+            alert("something went wrong");
         }
     };
+
+    const filteredVideos = videos.filter((video) => {
+        const searchTags = tagFilter.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        if (searchTags.length === 0) return true;
+
+        const videoTags = video.tags ? video.tags.toLowerCase().split(",").map((tag) => tag.trim()) : [];
+        return searchTags.some((searchTag) => videoTags.some((videoTag) => videoTag.includes(searchTag)));
+    });
 
     if (!user && !error) {
         return <p style={{ textAlign: "center", marginTop: "100px", color: "white" }}>Loading profile...</p>;
@@ -121,9 +169,24 @@ export default function ProfilePage(){
             <div className = "tung-centerer">
                 <div className="profile-container">
                    <div className="profile-top">
-                        <button className="profile-button" onClick={() => navigate("/dashboard")}>
+                        
+                        <label className="profile-button" style={{ cursor: "pointer", overflow: "hidden" }}>
+                        <input 
+                            type="file" 
+                            accept="image/*" 
+                            style={{ display: "none" }} 
+                            onChange={handlePfpUpload} 
+                        />
+                        {user?.profilePicture ? (
+                            <img 
+                                src={user.profilePicture} 
+                                alt="Profile" 
+                                className="uploaded-pfp" 
+                            />
+                        ) : (
                             <img src={camera_icon} alt="Camera" />
-                        </button>
+                        )}
+                    </label>
                         
                         <div className="profile-info">
                             <h1>{user ? user.username : "username"}</h1>
@@ -139,23 +202,22 @@ export default function ProfilePage(){
                     <div className="profile-buttons">
                         <button className="box-profile-button" onClick={() => navigate("/addvlog")}>Create Post</button>
                         <h2>My Vlogs</h2>
-                        <button className="box-profile-button" onClick={() => navigate("/dashboard")}>
-                            <img src={filter_icon} alt="Filter" className="btn-icon" />
-                            Filters
-                        </button>
+                        <FilterButton onApply={setTagFilter} currentFilter={tagFilter} />
                     </div>
 
-                    <div className="video-grid">
-                        {videos.length === 0 ? (
-                            <p style={{ color: "white", marginLeft: "32px" }}>No vlogs uploaded yet.</p>
+                                        <div className="video-grid">
+                        {filteredVideos.length === 0 ? (
+                            <p className="no-videos-text">No vlogs found matching your search.</p>
                         ) : (
-                            videos.map((video) => (
+                            filteredVideos.map((video) => (
                                 <VideoCard 
                                     key={video._id} 
                                     video={video} 
                                     onLike={handleLike}
                                     onView={handleView}
                                     showStats={false}
+                                    isOwner={true}                    
+                                    onDeleteClick={setSelectedVideo}  
                                 />
                             ))
                         )}

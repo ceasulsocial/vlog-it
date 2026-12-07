@@ -5,7 +5,7 @@ module.exports = function(req, res, next) {
     const token = authHeader && authHeader.split(' ')[1]; 
 
     if (!token) {
-        return res.status(401).json({ error: "Access Denied. No token provided." });
+        return res.status(401).json({ error: "No token provided" });
     }
 
     try {
