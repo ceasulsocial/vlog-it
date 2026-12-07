@@ -111,12 +111,6 @@ export default function ProfilePage(){
         }
     };
 
-    const handleLogout = () => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        navigate("/signin");
-    };
-
     if (!user && !error) {
         return <p style={{ textAlign: "center", marginTop: "100px", color: "white" }}>Loading profile...</p>;
     }
